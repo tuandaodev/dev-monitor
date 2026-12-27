@@ -1,0 +1,51 @@
+/* native controls and scrollbars */
+[data-theme="dark"] { color-scheme: dark; }
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-direction: column; gap: 32px; min-height: 100vh; box-sizing: border-box; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { display: block; flex: none; width: 44px; height: 44px; }
+.top h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+.top p { margin: 4px 0 0; color: var(--ink-muted); }
+.card { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); background: var(--surface-raised); }
+.card-sunken { background: var(--surface-sunken); }
+.card-new { background: var(--primary-soft); border-color: var(--primary-soft); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.span2 { grid-column: span 2; }
+@media (max-width: 520px) { .span2 { grid-column: auto; } }
+.between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.scroll { overflow-x: auto; }
+.checks { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.checks legend { padding: 0; margin-bottom: 8px; }
+.check { display: inline-flex; gap: 8px; align-items: center; min-height: 32px; }
+.empty { padding: 24px; text-align: center; color: var(--ink-muted); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); }
+.hours { display: flex; }
+.hours .dm-tick { flex: 1; width: auto; }
+h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+select.dm-input { appearance: auto; }
+
+.tabs { border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; margin-bottom: -8px; }
+.tabs [role="tablist"] { display: flex; gap: 4px; }
+.dm-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 12px 16px; min-height: 44px; font: inherit; font-weight: 500; color: var(--ink-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.dm-tab:hover { color: var(--ink); }
+.dm-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dm-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--primary); }
+.dm-tab-count { font-size: 12px; line-height: 16px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink-muted); }
+.dm-tab[aria-selected="true"] .dm-tab-count { background: var(--primary-soft); color: var(--primary); }
+
+.bar { position: sticky; bottom: 0; margin: auto -24px 0; padding: 16px 24px; background: var(--surface); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 16px; }
+.bar .msg { margin-right: auto; }
+.bar { z-index: 2; }
+
+/* Monitor details: fixed on the right with its own scroll; the page makes room for it */
+.detail { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1; width: clamp(720px, 60vw, 1100px); box-sizing: border-box; padding: 16px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 16px; background: var(--surface); border-left: 1px solid var(--line); }
+.detail > * { flex: none; }
+/* the 30% floor caps it at 3 columns, so the monitor fields fill whole rows */
+.detail .grid { grid-template-columns: repeat(auto-fit, minmax(max(200px, 30%), 1fr)); }
+.with-detail { margin-right: clamp(720px, 60vw, 1100px); }
+/* no room for two columns: cover the page, but keep the save bar on top */
+@media (max-width: 1200px) {
+  .detail { width: 100%; padding-bottom: 140px; border-left: 0; }
+  .with-detail { margin-right: auto; }
+}
+.login { max-width: 360px; margin: 15vh auto; display: grid; gap: 16px; padding: 0 24px; }

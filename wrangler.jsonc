@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dev-monitor",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // No database_id: wrangler finds the database by name, so this file works in any account.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dev-monitor",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // POST /api/send. Counted per Cloudflare location; period can only be 10 or 60 seconds.
+  "ratelimits": [
+    { "name": "SEND_IP_LIMIT", "namespace_id": "8701", "simple": { "limit": 60, "period": 60 } },
+    { "name": "SEND_KEY_LIMIT", "namespace_id": "8702", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+}

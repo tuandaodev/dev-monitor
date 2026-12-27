@@ -1,0 +1,41 @@
+{
+  "name": "dev-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uptime checks and a notification proxy for Telegram, on Cloudflare Workers and D1.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "uptime",
+    "monitoring",
+    "telegram",
+    "notifications",
+    "cloudflare-workers",
+    "cloudflare-d1"
+  ],
+  "scripts": {
+    "dev": "npm run db:migrate:local && wrangler dev --test-scheduled",
+    "test": "node test/smoke.mjs",
+    "typecheck": "wrangler types && tsc",
+    "deploy": "npm run typecheck && npm run db:migrate && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Stores monitors, channels, API keys and 7 days of check history."
+      },
+      "SEND_IP_LIMIT": {
+        "description": "Limits calls to `/api/send` per IP address."
+      },
+      "SEND_KEY_LIMIT": {
+        "description": "Limits calls to `/api/send` per API key."
+      }
+    }
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
