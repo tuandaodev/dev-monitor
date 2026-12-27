@@ -2,7 +2,7 @@
 
 Self-hosted uptime checks with Telegram alerts, plus a notification proxy: your scripts send messages with an API key and never see the bot token. It runs on your own Cloudflare account as one Worker with a D1 database.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/tuandaodev/uptime)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/tuandaodev/dev-monitor)
 
 ![Dev Monitor with a monitor's 7-day history open](docs/screenshot.jpg)
 
@@ -28,8 +28,8 @@ Self-hosted uptime checks with Telegram alerts, plus a notification proxy: your 
 You need Node.js 22.19 or later and a Cloudflare account.
 
 ```sh
-git clone https://github.com/tuandaodev/uptime.git
-cd uptime
+git clone https://github.com/tuandaodev/dev-monitor.git
+cd dev-monitor
 npm install
 npx wrangler login
 npx wrangler d1 create dev-monitor   # once; if it offers to edit wrangler.jsonc, answer no
